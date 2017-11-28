@@ -45,7 +45,8 @@ Here you can find some information about how to get values for the `GameMemoryAd
 - Enter new game.
 - Scan for increased value by 1.
   - Repeat above if necessary.
-- There should be one static address left which is our GameId address.
+- There should be one static address left which is our GameId address.  
+
 Alternative (easier??)
 ```
 // repeat as often as needed:
