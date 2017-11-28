@@ -46,6 +46,24 @@ Here you can find some information about how to get values for the `GameMemoryAd
 - Scan for increased value by 1.
   - Repeat above if necessary.
 - There should be one static address left which is our GameId address.
+Alternative (easier??)
+```
+// repeat as often as needed:
+launch d2
+start a game
+scan for 0
+leave game and start new game
+scan for 1
+leave game and start new game
+scan for 2
+leave game and start new game
+scan for 3
+// if not satisfied, restart d2 and repeat
+
+// otherwise
+use that address
+```
+for 1.13c the found address should be in D2Launch.dll
 
 ### `GameMemoryAddressTable.PlayerUnit`
 
@@ -86,9 +104,12 @@ Tricky... Might not always work.
 - Launch Diablo II.
 - Start a game.
 - Search `0000170300001703` (hex, 8 bytes).
-- That address - 44.
+- That address - 0x44.
 - Make a pointer scan for that address.
 - Choose the one address that has 0 offset.
+- address should be in:
+  - 1.14: Game.exe
+  - 1.13: D2Common.dll (the address is the found address + D2Common.dll offset - Game.exe base address)
 
 ### `GameMemoryAddressTable.LowQualityItems`
 
