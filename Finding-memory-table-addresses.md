@@ -83,7 +83,8 @@ Tricky... Might not always work.
 
 ### `GameMemoryAddressTable.GlobalData`
 
-- Go in game.
+- Launch Diablo II.
+- Start a game.
 - Search `0000170300001703` (hex, 8 bytes).
 - That address - 44.
 - Make a pointer scan for that address.
