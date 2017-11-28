@@ -64,7 +64,7 @@ Tricky... Might not always work.
 - Watch for both addresses + 34 (`$05DF8B44` and `$05E02744`). Discard the address where the value stays 0.
 - Note that address - 44 (e.g. `$05DF8B00`).
 - Make a scan for that address.
-- It is the first static address (see ![Screenshot](https://imgur.com/a/OZ7tf))
+- It is the first static address (see [Screenshot](https://imgur.com/a/OZ7tf))
 
 ### `GameMemoryAddressTable.Area`
 
