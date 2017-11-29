@@ -154,10 +154,11 @@ Tricky... Might not work!
 Finding this address may be language dependent, but the address should be the same.
 
 - Open a game.
-- For German:
+- For German (search in Unicode mode):
   - Search `Kampfstab` and go back to the [ms]. Use that address.
 - For English:
   - Search `Quarterstaff` and use that address.
+- Browsing the found address should give something like in the [Screenshot](https://imgur.com/1AuC11w)
 - Note the address (e.g. `$00C56024`).
 - Search for the found address (hex, value type: 4 bytes).
 - Note the non-static address (e.g. `$05A03C24`).
