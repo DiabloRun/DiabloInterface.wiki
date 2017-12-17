@@ -136,12 +136,34 @@ Tricky... Might not work!
 - Search for the found address duplicated (hex, value type: 8 bytes, e.g. `066364BC066364BC`).
 - The found address - 4.
 
-### `GameMemoryAddressTable.StringIndexerTable`
+### Indexer Tables
+
+#### generic (can be used for all below, more accurate and easy to find correct values)
+- Go ingame. Hover over an item an note its name (i use "Kurzstab" in this example. starting item of sorc)
+- Unhover the item
+- In Cheat engine, search for the item string name ([screenshot](https://imgur.com/gUmFRNV))
+- There may be more than one address, if unsure which to chose, browse memory for the address. There one you are looking for should look like [this](https://imgur.com/1rk2Qyi).
+- Set a memory breakpoint on the address.
+- Switch back to game and hover the item. Breakpoint should be hit([screenshot](https://imgur.com/TYDF5Bc))
+- step out of the function ([screenshot](https://imgur.com/nzVHKIg))
+
+*so, somehow diablo2 already knew where to look for that string. but how? the answer is some lines above. it has to use the correct index/address tables, and this gets determined in another function some lines above.*
+- follow that call ([screenshot](https://imgur.com/V34u6XB))
+- and follow the jump... ([screenshot](https://imgur.com/WgC5nP9))
+- you then see a function that compares something with 0x4E20 first, and then with 0x2710 ([screenshot](https://imgur.com/sdgih7h))
+
+*this function returns the correct index and address table pointers for the given identifier. it puts the index table in EAX and the address table in EDX*
+- you can step through this function, or just trust the values from in the [screenshot](https://imgur.com/rHl3YEq)
+- use those addresses, eg `0x1E0AA4`, `0x1E0A90` etc.
+At least in 1.13 the addresses are relative to D2Lang.dll. You may need to look what the base address is of D2Lang.dll and substract this. ([screenshot](https://imgur.com/xfaYu3L))
+
+
+#### `GameMemoryAddressTable.StringIndexerTable`
 
 - See `GameMemoryAddressTable.StringAddressTable`.
 - That address - 4.
 
-### `GameMemoryAddressTable.StringAddressTable`
+#### `GameMemoryAddressTable.StringAddressTable`
 
 Finding this address may be language dependent, but the address should be the same.
 
@@ -157,12 +179,12 @@ Finding this address may be language dependent, but the address should be the sa
 - Search for the found address (hex, value type: 4 bytes).
 - The found address is the `StringAddressTable`.
 
-### `GameMemoryAddressTable.PatchStringIndexerTable`
+#### `GameMemoryAddressTable.PatchStringIndexerTable`
 
 - See `GameMemoryAddressTable.PatchStringAddressTable`.
 - Take that address + 14.
 
-### `GameMemoryAddressTable.PatchStringAddressTable`
+#### `GameMemoryAddressTable.PatchStringAddressTable`
 
 Finding this address may be language dependent, but the address should be the same.
 
@@ -178,12 +200,12 @@ Finding this address may be language dependent, but the address should be the sa
 - Search for the found address (hex, value type: 4 bytes).
 - The found address is the `PatchStringAddressTable`.
 
-### `GameMemoryAddressTable.ExpansionStringIndexerTable`
+#### `GameMemoryAddressTable.ExpansionStringIndexerTable`
 
 - See `GameMemoryAddressTable.ExpansionStringAddressTable`.
 - That address + 14.
 
-### `GameMemoryAddressTable.ExpansionStringAddressTable`
+#### `GameMemoryAddressTable.ExpansionStringAddressTable`
 
 - Open a game.
 - For German or English:
@@ -194,3 +216,6 @@ Finding this address may be language dependent, but the address should be the sa
 - Note the non-green address (e.g. `$05A09074`).
 - Search for the found address (hex, value type: 4 bytes)
 - The found address is the `StringAddressTable`.
+
+
+
