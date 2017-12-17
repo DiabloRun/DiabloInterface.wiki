@@ -14,6 +14,17 @@ Here you can find some information about how to get values for the `GameMemoryAd
 
 ### `GameMemoryAddressTable.World`
 
+// new
+- find address of GameId
+- set a memory read breakpoint on the found address (see [screenshot](https://imgur.com/X3ERTIb))
+- step out of the function ([screenshot](https://imgur.com/ZcEl2tN))
+- go into the next function
+- in there, go into the function between critical section ([screenshot](https://imgur.com/t5m26HQ))
+- note EDX value, this is where `World` is at the moment ([screenshot](https://imgur.com/CXrw9uL))
+- in cheat engine make a pointer scan for that address ([screenshot](https://imgur.com/5ld0hc5))
+- use the found address (should be in D2Game.dll in Diablo 1.13) ([screenshot](https://imgur.com/tyVRHjA))
+
+// old
 - Launch Diablo II.
 - Scan for `0`.
 - Start a game .
@@ -36,35 +47,16 @@ Here you can find some information about how to get values for the `GameMemoryAd
 ### `GameMemoryAddressTable.GameId`
 
 - Launch Diablo II.
-- Scan for int `0`.
-- Start a game.
+- Scan for int unknown value.
+- Start a game (wait until ingame, not character generation).
 - Scan for changed value.
-  - Repeat until satisfied.
-- Exit game.
-- Scan for unchanged value.
-- Enter new game.
+- Start a game with another character (maybe even with same character, not verified)
 - Scan for increased value by 1.
-  - Repeat above if necessary.
+  - Repeat until satisfied.
+- The address you are looking for contains a big number (like 4375318)!!
 - There should be one static address left which is our GameId address.  
-
-Alternative (easier??)
 ```
-// repeat as often as needed:
-launch d2
-start a game
-scan for 0
-leave game and start new game
-scan for 1
-leave game and start new game
-scan for 2
-leave game and start new game
-scan for 3
-// if not satisfied, restart d2 and repeat
-
-// otherwise
-use that address
-```
-for 1.13c the found address should be in D2Launch.dll
+for 1.13c the found address should be in D2Net.dll
 
 ### `GameMemoryAddressTable.PlayerUnit`
 
