@@ -55,7 +55,7 @@ Here you can find some information about how to get values for the `GameMemoryAd
   - Repeat until satisfied.
 - The address you are looking for contains a big number (like 4375318)!!
 - There should be one static address left which is our GameId address.  
-```
+
 for 1.13c the found address should be in D2Net.dll
 
 ### `GameMemoryAddressTable.PlayerUnit`
