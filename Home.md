@@ -2,6 +2,9 @@ Welcome to the DiabloInterface wiki!
 
 # D2_1.14d
 
+Just some random things found from debugging. Maybe useful if someone
+wants to find some things in D2.
+
 * [001_useful_breakpoints](d2_1.14d/001_useful_breakpoints.md)
 * [002_globals](d2_1.14d/002_globals.md)
 * [003_structs](d2_1.14d/003_structs.md)
