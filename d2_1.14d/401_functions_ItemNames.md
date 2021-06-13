@@ -29,10 +29,10 @@ ret 								;
 
 
 ; FN game.526700
- 										; append_string_526700(
- 										;   ecx = pTarget
- 										;   edx = pSource
- 										; )
+                    ; append_string_526700(
+                    ;   ecx = pTarget
+                    ;   edx = pSource
+                    ; )
 mov eax,ecx         ; pStr = ecx
 cmp word[eax],0     ; if pStr[0] == 0
 push esi

@@ -1,4 +1,23 @@
-ASM
+# ASM
+
+## Quick Cheats
+
+```
+test eax,eax | if eax == 0:       | if !eax:
+je 123456    |   jump_to(123456)  |   jump_to(123456)
+```
+
+```
+test eax,eax | if eax != 0:       | if eax:
+jne 123456   |   jump_to(123456)  |   jump_to(123456)
+```
+
+```
+cmp eax,8    | if eax == 8:
+je 123456    |   jump_to(123456)
+```
+
+## Other
 
 test cl, cl   ; set ZF to 1 if cl == 0
 je 0x804f430  ; jump if ZF == 1

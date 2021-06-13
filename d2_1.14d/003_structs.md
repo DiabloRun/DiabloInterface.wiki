@@ -104,4 +104,31 @@ used in game.409700
 ...
 
 
-# UnknownData3
+# UnknownData3 (sizeof 0xE4)
+used in functions:
+- game.62C0B0
+- game.62E740
+- game.62BA80
+
+
+...
+0x0e ??? unknown_0E // something to do with itemType (used in game.62E740)
+...
+0x10 ??? unknown_10 // used in game.62BA80 (zero filled, so probably short/byte?)
+... 
+0x21 ??? unknown_21 // has something to do with itemType (used in game.62C0B0)
+...
+
+# UnknownData4
+used in function:
+- game.624ED0
+
+has something to do with D2ItemStatCost
+
+...
+0x05 ??? unknown_05
+...
+0x18 ??? unknown_18
+...
+0x2c ??? unknown_2c
+...

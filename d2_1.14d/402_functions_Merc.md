@@ -82,7 +82,7 @@ push esi
 push 0
 push 8 									; Mana
 push edi
-call game.625480 				; eax = getStatValue()
+call game.625480 				; eax = getStatValue_625480()
 push edi
 mov [ebp-8],eax
 call game.625D60 				; statlist_func_625D60()
@@ -133,7 +133,7 @@ push 64
 push 0
 push 1B									; ManaRecoveryBonus
 push edi
-call game.625480 				; eax = getStatValue()
+call game.625480 				; eax = getStatValue_625480()
 mov edx,eax             ;
 add edx,64              ; edx = manaRecoveryBonus += 0x64
 mov ecx,esi 						; ecx = val from previous calculation
@@ -144,7 +144,7 @@ mov esi,eax
 push 0
 push 1A 								; ManaRecovery
 push edi
-call game.625480 				; eax = getStatValue()
+call game.625480 				; eax = getStatValue_625480()
 add esi,eax 						; esi += manaRecoveryValue
 cmp ebx,[ebp-8]         ;
 jg game.5807C5 					; if manaValue > [ebp-8] // jump
@@ -536,7 +536,7 @@ push ebx
 push 0
 push 4A  								; HealthRegen
 push esi
-call game.625480 				; eax = getStatValue()
+call game.625480 				; eax = getStatValue_625480()
 mov ebx,eax
 test ebx,ebx
 je game.5806DD      		; if ebx == 0 return 1
@@ -545,7 +545,7 @@ push edi
 push 0
 push 6 									; Hitpoints
 push esi
-call game.625480 				; eax = getStatValue()
+call game.625480 				; eax = getStatValue_625480()
 push esi
 mov edi,eax
 call game.625D10
@@ -571,7 +571,7 @@ ret
 
 
 ; FN game.625480
-                        ; getStatValue(
+                        ; getStatValue_625480(
                         ; )
 push ebp
 mov ebp,esp
@@ -630,6 +630,8 @@ jmp game.625350      		; jmp to other function o_O
 
 ; FN game.624F60
    							        ; statlist_func_625F60(
+                        ;   D2ItemStatCost stat
+                        ;   ebx: D2StatListEx pStatListNode
    							        ; )
 push ebp
 mov ebp,esp
@@ -659,7 +661,7 @@ pop ebp
 ret 4  									; return 0
 
 ; J game.624F95
-mov esi,[ebp+8]
+mov esi,[ebp+8]         ; stat // D2ItemStatCost
 test esi,esi
 mov eax,[eax+4]
 je game.624FD3
